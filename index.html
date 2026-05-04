@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fur & Feather — Digital Veterinary Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2B65D9;--coral:#F26A44;--navy:#111827;
+  --surf-blue:#E6EEFA;--surf-peach:#F5EFEB;
+  --text:#1E293B;--muted:#475569;
+  --fh:'Poppins',sans-serif;--fb:'Inter',sans-serif;
+  --sh:0 8px 24px -4px rgba(0,0,0,.08);
+  --sh-up:0 20px 48px -8px rgba(43,101,217,.18);
+  --r-pill:50px;--r-lg:24px;--r-md:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--text);background:#fff;overflow-x:hidden}
+
+/* ─ NAV ─ */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 6%;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(43,101,217,.08);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.nav-logo{font-family:var(--fh);font-weight:900;font-size:20px;color:var(--blue);letter-spacing:-.5px}
+.nav-logo em{font-style:normal;color:var(--coral)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.btn-pill{background:var(--blue);color:#fff;border:none;border-radius:var(--r-pill);
+  padding:10px 22px;font-family:var(--fb);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-pill:hover{background:#1d52c4;transform:translateY(-1px);box-shadow:var(--sh-up)}
+
+/* ═══════════════════════════════
+   HERO — seamless full-bleed
+═══════════════════════════════ */
+.hero{min-height:100vh;padding-top:68px;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;background:#fff}
+
+/* Right column background — goes right to edge, no border-radius gap */
+.hero-right-bg{
+  position:absolute;top:0;right:0;bottom:0;width:50%;
+  background:linear-gradient(160deg,#dce9f9 0%,var(--surf-blue) 60%,#cddff7 100%);
+  z-index:0;
+}
+/* Organic blob that bleeds between columns */
+.hero-blob{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-68%,-50%);
+  width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(43,101,217,.08) 0%,rgba(43,101,217,0) 70%);
+  z-index:0;pointer-events:none;
+}
+
+.hero-left{
+  padding:80px 5% 80px 8%;position:relative;z-index:1;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero-right{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  padding:80px 6% 80px 4%;
+}
+
+/* Eyebrow */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--coral);
+  background:rgba(242,106,68,.1);padding:7px 16px;border-radius:var(--r-pill);margin-bottom:24px}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--coral);
+  animation:pdot 2s ease-in-out infinite}
+@keyframes pdot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.4}}
+
+/* Headline */
+.hero-h1{font-family:var(--fh);font-size:50px;font-weight:900;line-height:1.06;
+  letter-spacing:-2px;color:var(--text);margin-bottom:16px}
+.hero-h1 .hl{
+  background:var(--coral);color:#fff;padding:2px 10px 5px;
+  border-radius:6px;display:inline-block;line-height:1.2}
+.hero-sub{font-size:15px;line-height:1.8;color:var(--muted);max-width:400px;margin-bottom:40px}
+
+/* ── "I am a…" selector — new design ── */
+.iam-wrap{background:rgba(255,255,255,.7);backdrop-filter:blur(8px);
+  border:1.5px solid rgba(43,101,217,.12);border-radius:20px;padding:20px;
+  display:inline-block;max-width:440px}
+.iam-label{font-family:var(--fh);font-size:13px;font-weight:700;
+  color:var(--muted);letter-spacing:.5px;margin-bottom:14px;
+  display:flex;align-items:center;gap:8px}
+.iam-label::before{content:'';width:20px;height:2px;background:var(--coral);border-radius:2px}
+.iam-row{display:flex;gap:10px}
+.iam-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:14px 10px;border-radius:14px;cursor:pointer;
+  border:2px solid transparent;background:rgba(43,101,217,.05);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;
+}
+.iam-btn:hover{background:rgba(43,101,217,.1);border-color:rgba(43,101,217,.2);transform:translateY(-2px)}
+.iam-btn.active{
+  background:var(--blue);border-color:var(--blue);
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px rgba(43,101,217,.35);
+}
+.iam-btn.active .ib-name,.iam-btn.active .ib-sub{color:#fff}
+.iam-emoji{font-size:26px;line-height:1}
+.ib-name{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--text);transition:color .3s}
+.ib-sub{font-size:10px;color:var(--muted);transition:color .3s}
+/* Active indicator dot */
+.iam-btn::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);
+  width:6px;height:6px;border-radius:50%;background:var(--blue);
+  opacity:0;transition:opacity .3s}
+.iam-btn.active::after{opacity:1}
+
+/* ── HERO ANIMATION CANVAS ── */
+.hero-canvas{
+  width:440px;height:480px;position:relative;
+  border-radius:28px;overflow:hidden;
+  box-shadow:0 40px 100px rgba(43,101,217,.22),0 8px 24px rgba(0,0,0,.12);
+}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.scene.active{opacity:1;pointer-events:auto}
+
+/* ─ WHO PANEL ─ */
+#who-panel{background:var(--navy);padding:72px 8%}
+.who-inner{max-width:1100px;margin:0 auto}
+.who-hdr{text-align:center;margin-bottom:48px}
+.who-hdr h2{font-family:var(--fh);font-size:38px;font-weight:900;color:#fff;
+  letter-spacing:-1px;margin-bottom:8px}
+.who-hdr p{font-size:15px;color:rgba(255,255,255,.5)}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.who-card{border-radius:var(--r-lg);padding:36px 28px;
+  border:2px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);
+  transition:all .3s;cursor:pointer;position:relative;overflow:hidden}
+.who-card::before{content:'';position:absolute;top:-70px;right:-70px;
+  width:180px;height:180px;border-radius:50%;opacity:.06;transition:opacity .3s}
+.wc-parent::before{background:var(--coral)}
+.wc-vet::before{background:var(--blue)}
+.wc-clinic::before{background:#8B5CF6}
+.who-card.active,.who-card:hover{border-color:rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);transform:translateY(-4px)}
+.who-card.active::before{opacity:.18}
+.wc-emoji{font-size:48px;margin-bottom:20px;display:block}
+.wc-title{font-family:var(--fh);font-size:20px;font-weight:800;color:#fff;margin-bottom:8px}
+.wc-desc{font-size:13px;line-height:1.75;color:rgba(255,255,255,.55);margin-bottom:22px}
+.wc-gets{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:26px}
+.wc-gets li{display:flex;align-items:flex-start;gap:9px;font-size:13px;
+  color:rgba(255,255,255,.72);line-height:1.5}
+.wc-check{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px;font-weight:800}
+.wc-parent .wc-check{background:var(--coral);color:#fff}
+.wc-vet .wc-check{background:var(--blue);color:#fff}
+.wc-clinic .wc-check{background:#8B5CF6;color:#fff}
+.wc-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;
+  border-radius:var(--r-pill);font-size:13px;font-weight:700;cursor:pointer;
+  border:none;font-family:var(--fb);transition:all .2s}
+.wc-parent .wc-cta{background:var(--coral);color:#fff}
+.wc-vet .wc-cta{background:var(--blue);color:#fff}
+.wc-clinic .wc-cta{background:#8B5CF6;color:#fff}
+.wc-cta:hover{opacity:.85;transform:translateY(-1px)}
+
+/* ─ PROCESS (How It Works) ─ */
+#flow{background:#fff;padding:80px 8%}
+.flow-inner{max-width:1100px;margin:0 auto}
+.sec-lbl{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+.sec-h{font-family:var(--fh);font-size:36px;font-weight:800;letter-spacing:-1px;color:var(--text);margin-bottom:12px}
+.sec-h .blue{color:var(--blue)}
+.sec-p{font-size:15px;line-height:1.75;color:var(--muted);max-width:500px;margin-bottom:48px}
+
+/* Step tabs */
+.step-tabs{display:flex;gap:0;border-radius:14px;overflow:hidden;
+  border:2px solid rgba(43,101,217,.12);background:#fff;
+  margin-bottom:32px;width:fit-content}
+.step-tab{padding:10px 22px;font-family:var(--fh);font-size:13px;font-weight:700;
+  color:var(--muted);cursor:pointer;transition:all .25s;border:none;background:transparent;
+  display:flex;align-items:center;gap:8px;white-space:nowrap;border-right:2px solid rgba(43,101,217,.12)}
+.step-tab:last-child{border-right:none}
+.step-tab.active{background:var(--blue);color:#fff}
+.step-tab .stn{width:20px;height:20px;border-radius:50%;background:rgba(43,101,217,.12);
+  display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--blue)}
+.step-tab.active .stn{background:rgba(255,255,255,.2);color:#fff}
+
+/* Step detail */
+.step-detail{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  background:var(--surf-blue);border-radius:var(--r-lg);padding:48px;min-height:280px;
+  position:relative;overflow:hidden;transition:all .4s ease}
+.step-detail::before{content:'';position:absolute;top:-60px;right:-60px;
+  width:220px;height:220px;border-radius:50%;background:rgba(43,101,217,.06)}
+.sd-left{}
+.sd-step-num{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sd-step-num::before{content:'';width:24px;height:2px;background:var(--blue);border-radius:2px}
+.sd-icon-big{font-size:56px;margin-bottom:16px;display:block;
+  animation:icon-pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes icon-pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.sd-title{font-family:var(--fh);font-size:24px;font-weight:800;color:var(--text);
+  letter-spacing:-.5px;margin-bottom:10px}
+.sd-text{font-size:15px;line-height:1.8;color:var(--muted);margin-bottom:16px}
+.sd-tip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  color:var(--blue);background:#fff;padding:7px 14px;border-radius:var(--r-pill);
+  box-shadow:var(--sh)}
+/* Right side visual for each step */
+.sd-right{display:flex;align-items:center;justify-content:flex-end}
+.sd-visual{width:240px;height:220px;border-radius:var(--r-lg);background:#fff;
+  box-shadow:var(--sh);display:flex;flex-direction:column;padding:20px;gap:10px;
+  position:relative;overflow:hidden}
+.sv-header{font-family:var(--fh);font-size:12px;font-weight:700;color:var(--text);
+  display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.sv-header-dot{width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.sv-row{display:flex;align-items:center;gap:8px;padding:7px 0;
+  border-bottom:1px solid rgba(43,101,217,.07)}
+.sv-row:last-child{border-bottom:none}
+.sv-av{width:28px;height:28px;border-radius:50%;background:var(--surf-blue);
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sv-name{font-size:11px;font-weight:600;color:var(--text)}
+.sv-sub{font-size:9px;color:var(--muted)}
+.sv-pill{margin-left:auto;font-size:9px;font-weight:700;padding:3px 8px;border-radius:6px}
+.sv-pill.green{background:rgba(34,197,94,.1);color:#15803D}
+.sv-pill.blue{background:rgba(43,101,217,.1);color:var(--blue)}
+.sv-pill.coral{background:rgba(242,106,68,.1);color:var(--coral)}
+
+/* Progress indicator below tabs */
+.step-progress{height:3px;background:rgba(43,101,217,.1);border-radius:2px;
+  margin-bottom:32px;overflow:hidden}
+.step-progress-fill{height:100%;background:var(--blue);border-radius:2px;
+  transition:width .4s ease}
+
+/* ─ FEATURES BENTO ─ */
+#features{background:var(--surf-blue);padding:80px 8%}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:1100px;margin:0 auto}
+.bc{background:#fff;border-radius:var(--r-lg);padding:28px;
+  box-shadow:0 2px 12px rgba(0,0,0,.05);transition:all .4s;position:relative;overflow:hidden}
+.bc:hover{transform:translateY(-4px);box-shadow:var(--sh-up)}
+.bc-1{grid-column:span 2} .bc-2{grid-column:span 2;background:var(--blue);color:#fff}
+.bc-3{grid-column:span 2} .bc-4{grid-column:span 3}
+.bc-5{grid-column:span 3;background:var(--coral);color:#fff}
+.bc-6{grid-column:span 2} .bc-7{grid-column:span 2}
+.bc-8{grid-column:span 2;background:var(--navy);color:#fff}
+.bc-icon{font-size:30px;margin-bottom:12px;display:block}
+.bc-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;padding:3px 10px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.2);margin-bottom:10px}
+.bc-title{font-family:var(--fh);font-size:15px;font-weight:700;margin-bottom:6px}
+.bc-text{font-size:13px;line-height:1.6;opacity:.75}
+.bc.dimmed{opacity:.25;filter:grayscale(.6);transform:scale(.97)}
+.feature-filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:32px;flex-wrap:wrap}
+.ffb{padding:8px 18px;border-radius:var(--r-pill);border:2px solid rgba(43,101,217,.18);
+  background:#fff;font-family:var(--fb);font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .2s;color:var(--muted)}
+.ffb.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* ─ APPS ─ */
+#apps{padding:80px 8%;background:#fff}
+.apps-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:920px;margin:0 auto}
+.app-card{border-radius:var(--r-lg);padding:40px;position:relative;overflow:hidden;transition:all .3s}
+.app-card:hover{transform:translateY(-6px);box-shadow:var(--sh-up)}
+.app-card.innovet{background:var(--surf-blue);border:2px solid rgba(43,101,217,.18)}
+.app-card.connvet{background:var(--surf-peach);border:2px solid rgba(242,106,68,.2)}
+.app-glow{position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;opacity:.12}
+.innovet .app-glow{background:var(--blue)}
+.connvet .app-glow{background:var(--coral)}
+.app-logo{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;
+  justify-content:center;font-size:30px;margin-bottom:20px;box-shadow:var(--sh)}
+.innovet .app-logo{background:var(--blue)}
+.connvet .app-logo{background:var(--coral)}
+.app-name{font-family:var(--fh);font-size:24px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
+.app-for{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.innovet .app-for{color:var(--blue)} .connvet .app-for{color:var(--coral)}
+.app-desc{font-size:14px;line-height:1.75;color:var(--muted);margin-bottom:24px}
+.app-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;
+  border-radius:var(--r-pill);font-size:13px;font-weight:700;cursor:pointer;border:none;
+  font-family:var(--fb);transition:all .2s;text-decoration:none}
+.innovet .app-btn{background:var(--blue);color:#fff}
+.connvet .app-btn{background:var(--coral);color:#fff}
+.app-btn:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ─ ABOUT / ecosystem visual ─ */
+#about{background:var(--blue);padding:80px 8%;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-lbl{color:rgba(255,255,255,.55);font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.about-h{font-family:var(--fh);font-size:38px;font-weight:900;color:#fff;
+  letter-spacing:-1px;margin-bottom:16px}
+.about-p{font-size:15px;line-height:1.8;color:rgba(255,255,255,.7);margin-bottom:32px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.astat{background:rgba(255,255,255,.1);border-radius:var(--r-md);padding:20px;
+  border:1px solid rgba(255,255,255,.14)}
+.astat-n{font-family:var(--fh);font-size:30px;font-weight:900;color:#fff;margin-bottom:4px}
+.astat-l{font-size:13px;color:rgba(255,255,255,.6)}
+
+/* ── ECOSYSTEM VISUAL (replaces the confusing SVG map) ── */
+.eco-wrap{position:relative}
+/* Layered card stack */
+.eco-stack{position:relative;width:100%}
+.eco-card{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.18);
+  border-radius:var(--r-lg);padding:20px 24px;
+  backdrop-filter:blur(4px);margin-bottom:12px;
+  display:flex;align-items:center;gap:16px;
+  transition:all .3s;cursor:default}
+.eco-card:hover{background:rgba(255,255,255,.18);transform:translateX(6px)}
+.eco-card-icon{width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:22px}
+.eco-card:nth-child(1) .eco-card-icon{background:rgba(242,106,68,.25)}
+.eco-card:nth-child(2) .eco-card-icon{background:rgba(255,255,255,.2)}
+.eco-card:nth-child(3) .eco-card-icon{background:rgba(139,92,246,.25)}
+.eco-card-title{font-family:var(--fh);font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
+.eco-card-sub{font-size:12px;color:rgba(255,255,255,.6)}
+.eco-connector{display:flex;align-items:center;gap:8px;padding:4px 0 4px 30px;margin-bottom:4px}
+.eco-connector-line{flex:1;height:1px;border-top:1.5px dashed rgba(255,255,255,.2)}
+.eco-connector-arrow{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.eco-badge-row{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 0}
+.eco-badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  border-radius:var(--r-pill);padding:5px 14px;font-size:11px;font-weight:600;color:rgba(255,255,255,.8)}
+
+/* ─ ADVANTAGES ─ */
+#adv{padding:80px 8%;background:#fff;text-align:center}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
+.adv-card{border-radius:var(--r-lg);padding:36px 28px;border:1.5px solid rgba(43,101,217,.1);transition:all .3s}
+.adv-card:hover{transform:translateY(-6px);box-shadow:var(--sh-up)}
+.adv-icon{width:70px;height:70px;border-radius:var(--r-md);margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;font-size:28px}
+.adv-card:nth-child(1) .adv-icon{background:var(--blue)}
+.adv-card:nth-child(2) .adv-icon{background:var(--coral)}
+.adv-card:nth-child(3) .adv-icon{background:var(--surf-blue)}
+.adv-badge{display:inline-block;margin-bottom:12px;font-size:11px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:var(--r-pill)}
+.adv-card:nth-child(1) .adv-badge{background:var(--blue);color:#fff}
+.adv-card:nth-child(2) .adv-badge{background:var(--coral);color:#fff}
+.adv-card:nth-child(3) .adv-badge{background:var(--surf-blue);color:var(--blue)}
+.adv-t{font-family:var(--fh);font-size:18px;font-weight:700;margin-bottom:8px}
+.adv-p{font-size:14px;line-height:1.7;color:var(--muted)}
+
+/* ─ TESTIMONIALS ─ */
+#testi{background:var(--surf-blue);padding:80px 8%}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
+.tc{background:#fff;border-radius:var(--r-lg);padding:28px;box-shadow:var(--sh);transition:transform .3s}
+.tc:hover{transform:translateY(-4px)}
+.tc-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;padding:4px 10px;border-radius:var(--r-pill);margin-bottom:14px}
+.tc-tag.vet{background:var(--surf-blue);color:var(--blue)}
+.tc-tag.parent{background:rgba(242,106,68,.1);color:var(--coral)}
+.tc-tag.clinic{background:rgba(139,92,246,.1);color:#8B5CF6}
+.tc-q{font-size:14px;line-height:1.8;color:var(--muted);font-style:italic;margin-bottom:20px;
+  padding-left:18px;border-left:3px solid var(--surf-blue)}
+.tc-auth{display:flex;align-items:center;gap:12px}
+.tc-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-family:var(--fh);font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.tc-av.blue{background:var(--blue)} .tc-av.coral{background:var(--coral)} .tc-av.dark{background:var(--navy)}
+.tc-name{font-family:var(--fh);font-size:14px;font-weight:700}
+.tc-role{font-size:12px;color:var(--muted)}
+
+/* ─ CTA ─ */
+#cta{background:var(--navy);padding:80px 8%;text-align:center}
+#cta h2{font-family:var(--fh);font-size:42px;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:14px}
+#cta p{font-size:16px;color:rgba(255,255,255,.55);margin-bottom:36px}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cb-w{background:#fff;color:var(--blue);border:none;border-radius:var(--r-pill);
+  padding:14px 32px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.cb-w:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,.15)}
+.cb-o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);
+  border-radius:var(--r-pill);padding:14px 32px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.cb-o:hover{border-color:#fff}
+
+/* ─ FOOTER ─ */
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding:60px 8% 28px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:44px}
+.fl-logo{font-family:var(--fh);font-size:22px;font-weight:900;color:#fff;margin-bottom:12px}
+.fl-logo em{font-style:normal;color:var(--coral)}
+.fl-desc{font-size:14px;line-height:1.7;color:rgba(255,255,255,.5);margin-bottom:18px;max-width:240px}
+.fl-social{display:flex;gap:10px}
+.fs-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+  text-decoration:none;color:rgba(255,255,255,.55);transition:all .2s}
+.fs-btn:hover{background:var(--blue);color:#fff}
+.fc-title{font-family:var(--fh);font-size:12px;font-weight:700;color:#fff;
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.fl-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fl-links a{font-size:14px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.fl-links a:hover{color:#fff}
+.fb{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;
+  display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.3)}
+.fb a{color:rgba(255,255,255,.35);text-decoration:none}
+
+#flash{position:fixed;inset:0;z-index:9999;background:var(--blue);
+  opacity:0;pointer-events:none;transition:opacity .15s}
+#flash.show{opacity:.05}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.on{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div id="flash"></div>
+
+<!-- NAV -->
+<nav id="mainnav">
+  <div class="nav-logo">Fur <em>&</em> Feather</div>
+  <ul class="nav-links">
+    <li><a href="#flow">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#apps">Our Apps</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="btn-pill">Log In</button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-right-bg"></div>
+  <div class="hero-blob"></div>
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="eyebrow">
+      <div class="pulse-dot"></div>
+      India's First Dedicated Digital Vet Platform
+    </div>
+    <h1 class="hero-h1">
+      First Dedicated<br>
+      <span class="hl">Digital</span><br>
+      <span class="hl">Veterinary</span><br>
+      <span class="hl">Platform</span><br>
+      Supporting Telemedicine<br>&amp; Homecare
+    </h1>
+    <p class="hero-sub">One unified ecosystem for vets, pet parents, and clinics — connecting everyone who cares for animals.</p>
+
+    <!-- "I am a…" selector -->
+    <div class="iam-wrap">
+      <div class="iam-label">I am a…</div>
+      <div class="iam-row">
+        <div class="iam-btn active" data-p="parent" onclick="selectPersona('parent')">
+          <div class="iam-emoji">🐾</div>
+          <div class="ib-name">Pet Parent</div>
+          <div class="ib-sub">For my furry friend</div>
+        </div>
+        <div class="iam-btn" data-p="vet" onclick="selectPersona('vet')">
+          <div class="iam-emoji">🩺</div>
+          <div class="ib-name">Freelance Vet</div>
+          <div class="ib-sub">Solo practitioner</div>
+        </div>
+        <div class="iam-btn" data-p="clinic" onclick="selectPersona('clinic')">
+          <div class="iam-emoji">🏥</div>
+          <div class="ib-name">Clinic</div>
+          <div class="ib-sub">Clinic management</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT — animation canvas -->
+  <div class="hero-right">
+    <div class="hero-canvas">
+
+      <div class="scene active" id="scene-parent">
+        <svg width="400" height="440" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" style="display:block">
+<defs>
+  <radialGradient id="sky1" cx="50%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="#ffecd2"/>
+    <stop offset="100%" stop-color="#fcb69f"/>
+  </radialGradient>
+  <linearGradient id="floor1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#d4a574"/>
+    <stop offset="100%" stop-color="#b8864e"/>
+  </linearGradient>
+  <linearGradient id="wall1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff3e0"/>
+    <stop offset="100%" stop-color="#ffe0b2"/>
+  </linearGradient>
+  <linearGradient id="sofa1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#5c7a9f"/>
+    <stop offset="100%" stop-color="#3d5a7a"/>
+  </linearGradient>
+  <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffb347" stop-opacity="0.3"/>
+    <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="shadow1">
+    <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#00000033"/>
+  </filter>
+</defs>
+
+<!-- background wall -->
+<rect width="400" height="440" fill="url(#wall1)"/>
+
+<!-- warm light glow from window -->
+<ellipse cx="340" cy="80" rx="90" ry="90" fill="url(#glow1)"/>
+<!-- window -->
+<rect x="300" y="20" width="80" height="100" rx="4" fill="#87CEEB" opacity="0.6"/>
+<rect x="300" y="20" width="80" height="100" rx="4" fill="none" stroke="#d4a574" stroke-width="4"/>
+<line x1="340" y1="20" x2="340" y2="120" stroke="#d4a574" stroke-width="3"/>
+<line x1="300" y1="70" x2="380" y2="70" stroke="#d4a574" stroke-width="3"/>
+<!-- sunbeam -->
+<polygon points="340,120 310,200 370,200" fill="#FFD700" opacity="0.08"/>
+
+<!-- floor -->
+<rect x="0" y="330" width="400" height="110" fill="url(#floor1)"/>
+<!-- floor shadow -->
+<ellipse cx="200" cy="335" rx="180" ry="12" fill="#00000022"/>
+
+<!-- wall picture -->
+<rect x="20" y="40" width="70" height="55" rx="3" fill="#fff" stroke="#c4956a" stroke-width="2"/>
+<ellipse cx="55" cy="67" rx="22" ry="18" fill="#98d89e"/>
+<circle cx="55" cy="60" r="8" fill="#5cb85c"/>
+
+<!-- potted plant -->
+<rect x="16" y="295" width="28" height="35" rx="4" fill="#a0522d"/>
+<ellipse cx="30" cy="295" rx="20" ry="8" fill="#8b4513"/>
+<ellipse cx="30" cy="268" rx="16" ry="28" fill="#2d8a2d"/>
+<ellipse cx="18" cy="280" rx="10" ry="14" fill="#3da63d"/>
+<ellipse cx="42" cy="275" rx="10" ry="16" fill="#228b22"/>
+
+<!-- SOFA body -->
+<rect x="60" y="250" width="280" height="85" rx="18" fill="url(#sofa1)" filter="url(#shadow1)"/>
+<!-- sofa back -->
+<rect x="60" y="215" width="280" height="55" rx="14" fill="#4a6a8f"/>
+<!-- sofa seat highlight -->
+<rect x="72" y="258" width="256" height="20" rx="8" fill="#6b8cb5" opacity="0.5"/>
+<!-- sofa left arm -->
+<rect x="44" y="235" width="36" height="70" rx="14" fill="#4a6a8f"/>
+<!-- sofa right arm -->
+<rect x="320" y="235" width="36" height="70" rx="14" fill="#4a6a8f"/>
+<!-- sofa cushions -->
+<rect x="75" y="230" width="110" height="35" rx="10" fill="#5a7a9f"/>
+<rect x="215" y="230" width="110" height="35" rx="10" fill="#5a7a9f"/>
+<!-- cushion details -->
+<rect x="82" y="235" width="96" height="6" rx="3" fill="#6b8cb5" opacity="0.5"/>
+<rect x="222" y="235" width="96" height="6" rx="3" fill="#6b8cb5" opacity="0.5"/>
+<!-- sofa legs -->
+<rect x="80" y="328" width="14" height="14" rx="3" fill="#2c3e50"/>
+<rect x="308" y="328" width="14" height="14" rx="3" fill="#2c3e50"/>
+
+<!-- rug -->
+<ellipse cx="200" cy="345" rx="140" ry="22" fill="#e8735a" opacity="0.5"/>
+<ellipse cx="200" cy="345" rx="110" ry="16" fill="#e8735a" opacity="0.3"/>
+
+<!-- === PERSON (sitting) === -->
+<!-- person body / torso -->
+<rect x="175" y="218" width="52" height="60" rx="12" fill="#ff8a65"/>
+<!-- shirt detail -->
+<rect x="183" y="225" width="36" height="40" rx="8" fill="#ff7043"/>
+<!-- person legs / lap -->
+<rect x="170" y="270" width="62" height="28" rx="8" fill="#5c6bc0"/>
+<!-- left leg hanging -->
+<rect x="172" y="290" width="20" height="40" rx="8" fill="#5c6bc0"/>
+<!-- right leg -->
+<rect x="208" y="290" width="20" height="40" rx="8" fill="#5c6bc0"/>
+<!-- shoes -->
+<ellipse cx="182" cy="330" rx="14" ry="8" fill="#37474f"/>
+<ellipse cx="218" cy="330" rx="14" ry="8" fill="#37474f"/>
+
+<!-- LEFT ARM (extended to pet dog) animated -->
+<g style="transform-origin:190px 230px;animation:armPet 2s ease-in-out infinite">
+  <rect x="145" y="228" width="50" height="18" rx="9" fill="#ff8a65" transform="rotate(-20,190,237)"/>
+  <!-- hand -->
+  <ellipse cx="145" cy="233" rx="12" ry="9" fill="#ffccbc" transform="rotate(-20,190,237)"/>
+</g>
+
+<!-- RIGHT ARM bent up -->
+<rect x="218" y="228" width="18" height="50" rx="9" fill="#ff8a65" transform="rotate(15,227,253)"/>
+<!-- right hand near phone -->
+<ellipse cx="228" cy="275" rx="10" ry="8" fill="#ffccbc"/>
+<!-- phone in hand -->
+<rect x="220" y="265" width="18" height="28" rx="4" fill="#263238"/>
+<rect x="222" y="268" width="14" height="22" rx="2" fill="#2196F3" opacity="0.8"/>
+
+<!-- person neck -->
+<rect x="192" y="200" width="18" height="22" rx="6" fill="#ffccbc"/>
+<!-- person head -->
+<ellipse cx="201" cy="193" rx="26" ry="24" fill="#ffccbc"/>
+<!-- hair -->
+<ellipse cx="201" cy="177" rx="26" ry="14" fill="#5d4037"/>
+<rect x="175" y="177" width="52" height="12" rx="6" fill="#5d4037"/>
+<!-- face - smile -->
+<path d="M193 197 Q201 204 209 197" stroke="#bf8060" stroke-width="2" fill="none" stroke-linecap="round"/>
+<!-- eyes -->
+<ellipse cx="193" cy="191" rx="3.5" ry="4" fill="#3e2723"/>
+<ellipse cx="209" cy="191" rx="3.5" ry="4" fill="#3e2723"/>
+<circle cx="194" cy="190" r="1.2" fill="#fff"/>
+<circle cx="210" cy="190" r="1.2" fill="#fff"/>
+
+<!-- === GOLDEN DOG (on lap / sofa) === -->
+<g style="transform-origin:155px 270px;animation:dogBreath 2.5s ease-in-out infinite">
+  <!-- dog body -->
+  <ellipse cx="140" cy="272" rx="42" ry="24" fill="#DAA520"/>
+  <!-- dog body shading -->
+  <ellipse cx="140" cy="275" rx="38" ry="18" fill="#C8961A" opacity="0.4"/>
+  <!-- dog head -->
+  <ellipse cx="98" cy="255" rx="26" ry="22" fill="#DAA520"/>
+  <!-- dog snout -->
+  <ellipse cx="80" cy="262" rx="16" ry="10" fill="#c8961a"/>
+  <!-- nose -->
+  <ellipse cx="75" cy="258" rx="5" ry="4" fill="#3e2723"/>
+  <!-- tongue -->
+  <path d="M72 264 Q76 272 80 264" fill="#e91e63" stroke="#c2185b" stroke-width="1"/>
+  <!-- dog eye -->
+  <ellipse cx="88" cy="250" rx="5" ry="5.5" fill="#3e2723"/>
+  <circle cx="89.5" cy="248.5" r="1.5" fill="#fff"/>
+  <!-- dog ear left floppy -->
+  <ellipse cx="80" cy="244" rx="10" ry="16" fill="#b8860b" transform="rotate(-20,80,244)"/>
+  <!-- dog ear right -->
+  <ellipse cx="112" cy="240" rx="9" ry="15" fill="#b8860b" transform="rotate(15,112,240)"/>
+  <!-- front paws on lap -->
+  <ellipse cx="120" cy="290" rx="14" ry="9" fill="#c8961a"/>
+  <ellipse cx="150" cy="293" rx="13" ry="9" fill="#c8961a"/>
+  <!-- tail wagging -->
+  <path d="M180 262 Q210 235 220 248" stroke="#DAA520" stroke-width="12" stroke-linecap="round" fill="none" style="animation:tailWag 0.6s ease-in-out infinite alternate"/>
+  <!-- dog fur texture -->
+  <path d="M110 265 Q115 258 120 265" stroke="#b8860b" stroke-width="1.5" fill="none"/>
+  <path d="M125 262 Q130 255 135 262" stroke="#b8860b" stroke-width="1.5" fill="none"/>
+</g>
+
+<!-- heart particles floating up -->
+<g style="animation:floatHeart1 3s ease-in-out infinite">
+  <path d="M130 215 C130 210 125 205 120 210 C115 205 110 210 110 215 C110 222 120 230 130 215 Z" fill="#ff4081" transform="scale(0.6) translate(70,70)"/>
+</g>
+<g style="animation:floatHeart2 3s ease-in-out 1s infinite">
+  <path d="M130 215 C130 210 125 205 120 210 C115 205 110 210 110 215 C110 222 120 230 130 215 Z" fill="#ff80ab" transform="scale(0.4) translate(200,90)"/>
+</g>
+<g style="animation:floatHeart3 3s ease-in-out 2s infinite">
+  <path d="M130 215 C130 210 125 205 120 210 C115 205 110 210 110 215 C110 222 120 230 130 215 Z" fill="#f48fb1" transform="scale(0.5) translate(140,20)"/>
+</g>
+
+<!-- label tag -->
+<rect x="12" y="398" width="148" height="34" rx="10" fill="#ff7043" opacity="0.92"/>
+<text x="86" y="420" text-anchor="middle" font-family="'Poppins',sans-serif" font-size="13" font-weight="700" fill="#fff">Pet Parent</text>
+
+<style>
+@keyframes armPet{0%,100%{transform:rotate(0deg)}50%{transform:rotate(12deg) translateY(-6px)}}
+@keyframes dogBreath{0%,100%{transform:scaleX(1) scaleY(1)}50%{transform:scaleX(1.03) scaleY(0.97)}}
+@keyframes tailWag{0%{transform:rotate(-30deg)}100%{transform:rotate(30deg)}}
+@keyframes floatHeart1{0%{transform:translateY(0) scale(1);opacity:0.9}100%{transform:translateY(-80px) scale(0.5);opacity:0}}
+@keyframes floatHeart2{0%{transform:translateY(0) scale(1);opacity:0.8}100%{transform:translateY(-70px) scale(0.4);opacity:0}}
+@keyframes floatHeart3{0%{transform:translateY(0) scale(1);opacity:0.7}100%{transform:translateY(-90px) scale(0.3);opacity:0}}
+</style>
+</svg>
+      </div>
+
+      <div class="scene" id="scene-vet">
+        <svg width="400" height="440" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" style="display:block">
+<defs>
+  <linearGradient id="clinicWall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#e8f4f8"/>
+    <stop offset="100%" stop-color="#d0e8f0"/>
+  </linearGradient>
+  <linearGradient id="clinicFloor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b0c4cc"/>
+    <stop offset="100%" stop-color="#8aa8b4"/>
+  </linearGradient>
+  <linearGradient id="examTable" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#e0f0e0"/>
+    <stop offset="100%" stop-color="#b8d4b8"/>
+  </linearGradient>
+  <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="100%" stop-color="#e8f0f8"/>
+  </linearGradient>
+  <filter id="sh2">
+    <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#00000028"/>
+  </filter>
+</defs>
+
+<!-- wall -->
+<rect width="400" height="440" fill="url(#clinicWall)"/>
+
+<!-- wall tiles top -->
+<line x1="0" y1="180" x2="400" y2="180" stroke="#c5dde8" stroke-width="1.5"/>
+<line x1="0" y1="140" x2="400" y2="140" stroke="#c5dde8" stroke-width="1"/>
+
+<!-- window / cabinet right -->
+<rect x="300" y="25" width="85" height="140" rx="6" fill="#d4eaf4" stroke="#aac8d8" stroke-width="2"/>
+<rect x="308" y="33" width="32" height="60" rx="3" fill="#f0f8ff" stroke="#aac8d8" stroke-width="1"/>
+<rect x="348" y="33" width="30" height="60" rx="3" fill="#f0f8ff" stroke="#aac8d8" stroke-width="1"/>
+<!-- cabinet handle -->
+<rect x="325" y="95" width="8" height="3" rx="1.5" fill="#789bb0"/>
+<rect x="354" y="95" width="8" height="3" rx="1.5" fill="#789bb0"/>
+<!-- stethoscope on cabinet -->
+<path d="M318 115 Q322 125 328 120 Q335 115 332 108" stroke="#2c3e50" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="332" cy="107" r="5" fill="#2c3e50"/>
+<!-- medicines on shelf -->
+<rect x="310" y="100" width="10" height="18" rx="2" fill="#e74c3c"/>
+<rect x="323" y="103" width="9" height="15" rx="2" fill="#3498db"/>
+<rect x="335" y="101" width="8" height="17" rx="2" fill="#2ecc71"/>
+
+<!-- wall clock -->
+<circle cx="50" cy="60" r="28" fill="#fff" stroke="#aac8d8" stroke-width="2.5"/>
+<line x1="50" y1="40" x2="50" y2="60" stroke="#2c3e50" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="50" y1="60" x2="62" y2="68" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" style="animation:clockHand 60s linear infinite;transform-origin:50px 60px"/>
+<circle cx="50" cy="60" r="3" fill="#2c3e50"/>
+<!-- cross symbol on wall -->
+<rect x="155" y="30" width="8" height="28" rx="3" fill="#e74c3c" opacity="0.7"/>
+<rect x="147" y="40" width="24" height="8" rx="3" fill="#e74c3c" opacity="0.7"/>
+
+<!-- floor -->
+<rect x="0" y="340" width="400" height="100" fill="url(#clinicFloor)"/>
+<!-- floor tiles -->
+<line x1="0" y1="370" x2="400" y2="370" stroke="#a0bac4" stroke-width="1" opacity="0.5"/>
+<line x1="133" y1="340" x2="133" y2="440" stroke="#a0bac4" stroke-width="1" opacity="0.5"/>
+<line x1="266" y1="340" x2="266" y2="440" stroke="#a0bac4" stroke-width="1" opacity="0.5"/>
+
+<!-- exam table base -->
+<rect x="85" y="315" width="230" height="30" rx="6" fill="#5a8a6a"/>
+<rect x="105" y="340" width="20" height="45" rx="5" fill="#4a7a5a"/>
+<rect x="275" y="340" width="20" height="45" rx="5" fill="#4a7a5a"/>
+<rect x="95" y="380" width="35" height="8" rx="4" fill="#3d6b4d"/>
+<rect x="270" y="380" width="35" height="8" rx="4" fill="#3d6b4d"/>
+<!-- exam table top -->
+<rect x="72" y="280" width="256" height="42" rx="12" fill="url(#examTable)" filter="url(#sh2)"/>
+<!-- table pad -->
+<rect x="78" y="284" width="244" height="34" rx="10" fill="#c8e6c9"/>
+<!-- table edge highlight -->
+<rect x="78" y="284" width="244" height="6" rx="5" fill="#e8f5e9" opacity="0.7"/>
+
+<!-- === CAT on table === -->
+<g style="transform-origin:200px 278px;animation:catBreath 3s ease-in-out infinite">
+  <!-- cat body lying down -->
+  <ellipse cx="200" cy="278" rx="58" ry="20" fill="#9e9e9e"/>
+  <!-- belly lighter -->
+  <ellipse cx="200" cy="279" rx="46" ry="14" fill="#bdbdbd"/>
+  <!-- cat head -->
+  <ellipse cx="250" cy="264" rx="24" ry="20" fill="#9e9e9e"/>
+  <!-- cat ear left -->
+  <polygon points="238,249 232,235 248,247" fill="#9e9e9e"/>
+  <polygon points="239,248 234,238 246,247" fill="#f8bbd0"/>
+  <!-- cat ear right -->
+  <polygon points="258,248 255,234 268,248" fill="#9e9e9e"/>
+  <polygon points="259,248 257,237 266,248" fill="#f8bbd0"/>
+  <!-- cat face -->
+  <ellipse cx="250" cy="267" rx="16" ry="10" fill="#bdbdbd"/>
+  <!-- nose -->
+  <polygon points="250,263 247,267 253,267" fill="#e91e63"/>
+  <!-- mouth -->
+  <path d="M247 267 Q250 271 253 267" stroke="#757575" stroke-width="1.2" fill="none"/>
+  <!-- eyes (one closed, one open - content) -->
+  <path d="M243 261 Q246 258 249 261" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="257" cy="260" rx="4" ry="4.5" fill="#3e2723"/>
+  <circle cx="258.5" cy="258.5" r="1.2" fill="#fff"/>
+  <!-- whiskers -->
+  <line x1="236" y1="265" x2="225" y2="262" stroke="#757575" stroke-width="1.2"/>
+  <line x1="236" y1="268" x2="225" y2="270" stroke="#757575" stroke-width="1.2"/>
+  <line x1="265" y1="265" x2="276" y2="262" stroke="#757575" stroke-width="1.2"/>
+  <line x1="265" y1="268" x2="276" y2="270" stroke="#757575" stroke-width="1.2"/>
+  <!-- tail curl -->
+  <path d="M145 275 Q130 265 135 252 Q140 240 150 248" stroke="#9e9e9e" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M145 275 Q130 265 135 252 Q140 240 150 248" stroke="#bdbdbd" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- front paws -->
+  <ellipse cx="220" cy="289" rx="14" ry="8" fill="#9e9e9e"/>
+  <ellipse cx="242" cy="291" rx="12" ry="7" fill="#9e9e9e"/>
+</g>
+
+<!-- === VET DOCTOR === -->
+<!-- white coat body -->
+<rect x="136" y="195" width="68" height="100" rx="14" fill="url(#coat)" filter="url(#sh2)"/>
+<!-- coat lapels -->
+<polygon points="160,195 170,215 160,215" fill="#d0e4f0"/>
+<polygon points="188,195 178,215 188,215" fill="#d0e4f0"/>
+<!-- shirt/scrubs under -->
+<rect x="155" y="200" width="38" height="80" rx="8" fill="#2B65D9"/>
+<!-- stethoscope around neck -->
+<path d="M155 210 Q150 225 155 235 Q162 242 170 235" stroke="#2c3e50" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="170" cy="234" r="7" fill="#37474f" stroke="#546e7a" stroke-width="1.5"/>
+<!-- coat pocket -->
+<rect x="188" y="228" width="10" height="14" rx="3" fill="#b8d4e8"/>
+<rect x="189" y="222" width="8" height="3" rx="1" fill="#90b8cc"/>
+<!-- pen in pocket -->
+<rect x="192" y="215" width="3" height="16" rx="1.5" fill="#e74c3c"/>
+
+<!-- LEFT ARM reaching to cat -->
+<g style="animation:vetArm 2.5s ease-in-out infinite;transform-origin:148px 215px">
+  <rect x="100" y="214" width="52" height="17" rx="8" fill="url(#coat)" transform="rotate(-15,148,222)"/>
+  <!-- gloved hand -->
+  <ellipse cx="103" cy="220" rx="13" ry="10" fill="#80cbc4" transform="rotate(-15,148,222)"/>
+  <!-- fingers suggestion -->
+  <path d="M97 216 Q100 210 105 214" stroke="#4db6ac" stroke-width="1.5" fill="none" transform="rotate(-15,148,222)"/>
+</g>
+<!-- RIGHT ARM writing on clipboard -->
+<g style="animation:clipArm 3s ease-in-out infinite;transform-origin:196px 215px">
+  <rect x="196" y="215" width="18" height="52" rx="8" fill="url(#coat)" transform="rotate(12,205,241)"/>
+  <rect x="198" y="262" width="14" height="8" rx="4" fill="#ffccbc" transform="rotate(12,205,241)"/>
+</g>
+<!-- clipboard in right hand -->
+<rect x="215" y="242" width="40" height="52" rx="5" fill="#fff" stroke="#ccc" stroke-width="1.5" transform="rotate(8,235,268)"/>
+<rect x="224" y="236" width="22" height="8" rx="3" fill="#aaa" transform="rotate(8,235,268)"/>
+<!-- notes lines on clipboard -->
+<line x1="219" y1="255" x2="250" y2="256" stroke="#ddd" stroke-width="1.5" transform="rotate(8,235,268)"/>
+<line x1="219" y1="262" x2="250" y2="263" stroke="#ddd" stroke-width="1.5" transform="rotate(8,235,268)"/>
+<line x1="219" y1="269" x2="242" y2="270" stroke="#ddd" stroke-width="1.5" transform="rotate(8,235,268)"/>
+
+<!-- vet legs -->
+<rect x="150" y="288" width="22" height="65" rx="9" fill="#37474f"/>
+<rect x="178" y="288" width="22" height="65" rx="9" fill="#37474f"/>
+<!-- shoes -->
+<ellipse cx="161" cy="353" rx="16" ry="9" fill="#263238"/>
+<ellipse cx="189" cy="353" rx="16" ry="9" fill="#263238"/>
+
+<!-- vet neck -->
+<rect x="163" y="177" width="18" height="22" rx="6" fill="#ffccbc"/>
+<!-- vet head -->
+<ellipse cx="172" cy="168" rx="26" ry="25" fill="#ffccbc"/>
+<!-- hair - short professional -->
+<ellipse cx="172" cy="152" rx="26" ry="13" fill="#4a3728"/>
+<rect x="146" y="150" width="52" height="14" rx="7" fill="#4a3728"/>
+<!-- vet face - focused expression -->
+<ellipse cx="163" cy="165" rx="4" ry="4.5" fill="#3e2723"/>
+<ellipse cx="181" cy="165" rx="4" ry="4.5" fill="#3e2723"/>
+<circle cx="164" cy="163.5" r="1.3" fill="#fff"/>
+<circle cx="182" cy="163.5" r="1.3" fill="#fff"/>
+<path d="M164 174 Q172 179 180 174" stroke="#bf8060" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<!-- glasses -->
+<rect x="156" y="161" width="14" height="10" rx="5" fill="none" stroke="#5d4037" stroke-width="1.8"/>
+<rect x="174" y="161" width="14" height="10" rx="5" fill="none" stroke="#5d4037" stroke-width="1.8"/>
+<line x1="170" y1="166" x2="174" y2="166" stroke="#5d4037" stroke-width="1.5"/>
+<line x1="144" y1="166" x2="156" y2="166" stroke="#5d4037" stroke-width="1.5"/>
+<line x1="188" y1="166" x2="198" y2="166" stroke="#5d4037" stroke-width="1.5"/>
+
+<!-- medical equipment floating -->
+<!-- thermometer reading -->
+<rect x="310" y="240" width="72" height="36" rx="10" fill="#fff" stroke="#c5dde8" stroke-width="1.5" filter="url(#sh2)"/>
+<text x="322" y="254" font-family="'Inter',sans-serif" font-size="9" fill="#888">Temperature</text>
+<text x="322" y="270" font-family="'Poppins',sans-serif" font-size="14" font-weight="700" fill="#2ecc71">38.2°C</text>
+
+<!-- label -->
+<rect x="12" y="398" width="148" height="34" rx="10" fill="#2B65D9" opacity="0.92"/>
+<text x="86" y="420" text-anchor="middle" font-family="'Poppins',sans-serif" font-size="13" font-weight="700" fill="#fff">Freelance Vet</text>
+
+<style>
+@keyframes catBreath{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.03) scaleY(0.97)}}
+@keyframes vetArm{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-12deg) translateX(-4px)}}
+@keyframes clipArm{0%,100%{transform:rotate(0deg)}50%{transform:rotate(5deg)}}
+@keyframes clockHand{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+</style>
+</svg>
+      </div>
+
+      <div class="scene" id="scene-clinic">
+        <svg width="400" height="440" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" style="display:block">
+<defs>
+  <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#87CEEB"/>
+    <stop offset="100%" stop-color="#b0ddf0"/>
+  </linearGradient>
+  <linearGradient id="ground3" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#7dba6e"/>
+    <stop offset="100%" stop-color="#5a9648"/>
+  </linearGradient>
+  <linearGradient id="bldA_face" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="100%" stop-color="#e8f4f8"/>
+  </linearGradient>
+  <linearGradient id="bldA_side" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#c8dce8"/>
+    <stop offset="100%" stop-color="#b0ccd8"/>
+  </linearGradient>
+  <linearGradient id="bldB_face" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff8e1"/>
+    <stop offset="100%" stop-color="#ffe082"/>
+  </linearGradient>
+  <linearGradient id="bldC_face" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fce4ec"/>
+    <stop offset="100%" stop-color="#f8bbd0"/>
+  </linearGradient>
+  <filter id="sh3">
+    <feDropShadow dx="3" dy="6" stdDeviation="8" flood-color="#00000030"/>
+  </filter>
+  <filter id="sh3b">
+    <feDropShadow dx="2" dy="4" stdDeviation="5" flood-color="#00000025"/>
+  </filter>
+</defs>
+
+<!-- sky -->
+<rect width="400" height="260" fill="url(#sky3)"/>
+<!-- clouds -->
+<g style="animation:cloud1 18s linear infinite">
+  <ellipse cx="80" cy="50" rx="45" ry="18" fill="#fff" opacity="0.85"/>
+  <ellipse cx="105" cy="44" rx="32" ry="15" fill="#fff" opacity="0.85"/>
+  <ellipse cx="60" cy="46" rx="28" ry="14" fill="#fff" opacity="0.85"/>
+</g>
+<g style="animation:cloud2 24s linear infinite">
+  <ellipse cx="300" cy="35" rx="38" ry="15" fill="#fff" opacity="0.75"/>
+  <ellipse cx="320" cy="30" rx="25" ry="12" fill="#fff" opacity="0.75"/>
+  <ellipse cx="282" cy="32" rx="22" ry="11" fill="#fff" opacity="0.75"/>
+</g>
+<!-- sun -->
+<circle cx="360" cy="55" r="28" fill="#FFD700" opacity="0.9"/>
+<circle cx="360" cy="55" r="22" fill="#FFF176"/>
+<!-- sun rays -->
+<g style="animation:sunRay 8s linear infinite;transform-origin:360px 55px">
+  <line x1="360" y1="18" x2="360" y2="10" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="385" y1="30" x2="391" y2="24" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="397" y1="55" x2="405" y2="55" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="385" y1="80" x2="391" y2="86" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="335" y1="30" x2="329" y2="24" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="323" y1="55" x2="315" y2="55" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- ground -->
+<rect x="0" y="255" width="400" height="185" fill="url(#ground3)"/>
+<!-- path / road -->
+<ellipse cx="200" cy="340" rx="165" ry="22" fill="#c8b89a" opacity="0.6"/>
+<ellipse cx="200" cy="342" rx="145" ry="15" fill="#baa882" opacity="0.4"/>
+<!-- path lines -->
+<line x1="120" y1="335" x2="155" y2="368" stroke="#d4c4a8" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>
+<line x1="280" y1="335" x2="248" y2="368" stroke="#d4c4a8" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>
+
+<!-- ═══ BUILDING A - MAIN CLINIC (centre-left) ═══ -->
+<g filter="url(#sh3)">
+  <!-- isometric left side -->
+  <polygon points="80,155 80,290 120,310 120,175" fill="url(#bldA_side)"/>
+  <!-- isometric front face -->
+  <polygon points="120,175 120,310 240,310 240,175" fill="url(#bldA_face)"/>
+  <!-- roof face -->
+  <polygon points="80,155 120,175 240,175 200,155" fill="#d0e8f4"/>
+  <!-- roof ridge -->
+  <line x1="80" y1="155" x2="200" y2="155" stroke="#b0ccd8" stroke-width="1.5"/>
+  <line x1="200" y1="155" x2="240" y2="175" stroke="#b0ccd8" stroke-width="1.5"/>
+
+  <!-- windows front - animated glow -->
+  <rect x="132" y="195" width="28" height="28" rx="3" fill="#87CEEB" opacity="0.8"/>
+  <rect x="172" y="195" width="28" height="28" rx="3" fill="#87CEEB" opacity="0.8" style="animation:winGlow 3s ease-in-out infinite"/>
+  <rect x="212" y="195" width="22" height="28" rx="3" fill="#87CEEB" opacity="0.8"/>
+  <!-- window crosses -->
+  <line x1="146" y1="195" x2="146" y2="223" stroke="#b0ccd8" stroke-width="1.5"/>
+  <line x1="132" y1="209" x2="160" y2="209" stroke="#b0ccd8" stroke-width="1.5"/>
+  <line x1="186" y1="195" x2="186" y2="223" stroke="#b0ccd8" stroke-width="1.5"/>
+  <line x1="172" y1="209" x2="200" y2="209" stroke="#b0ccd8" stroke-width="1.5"/>
+
+  <!-- door -->
+  <rect x="168" y="258" width="36" height="52" rx="4" fill="#5c7a9f"/>
+  <rect x="172" y="262" width="28" height="44" rx="3" fill="#4a6a8f"/>
+  <circle cx="196" cy="286" r="3" fill="#FFD700"/>
+  <!-- door glass -->
+  <rect x="174" y="264" width="10" height="18" rx="2" fill="#87CEEB" opacity="0.5"/>
+  <rect x="188" y="264" width="10" height="18" rx="2" fill="#87CEEB" opacity="0.5"/>
+
+  <!-- clinic sign -->
+  <rect x="138" y="178" width="80" height="18" rx="4" fill="#e74c3c"/>
+  <text x="178" y="191" text-anchor="middle" font-family="'Poppins',sans-serif" font-size="9" font-weight="700" fill="#fff">FUR &amp; FEATHER</text>
+  <!-- red cross on building -->
+  <rect x="96" y="180" width="6" height="20" rx="2" fill="#e74c3c"/>
+  <rect x="90" y="186" width="18" height="6" rx="2" fill="#e74c3c"/>
+</g>
+
+<!-- ═══ BUILDING B - right side smaller ═══ -->
+<g filter="url(#sh3b)" style="animation:bldBob 5s ease-in-out 1s infinite">
+  <polygon points="248,190 248,308 272,318 272,200" fill="#d4b896"/>
+  <polygon points="272,200 272,318 360,318 360,200" fill="url(#bldB_face)"/>
+  <polygon points="248,190 272,200 360,200 336,190" fill="#ffe59d"/>
+  <!-- windows -->
+  <rect x="284" y="215" width="24" height="22" rx="3" fill="#87CEEB" opacity="0.7"/>
+  <rect x="318" y="215" width="24" height="22" rx="3" fill="#FFD700" opacity="0.5" style="animation:winGlow 4s ease-in-out 1.5s infinite"/>
+  <rect x="284" y="248" width="24" height="22" rx="3" fill="#87CEEB" opacity="0.7"/>
+  <rect x="318" y="248" width="24" height="22" rx="3" fill="#87CEEB" opacity="0.7"/>
+  <!-- bld B sign -->
+  <rect x="281" y="203" width="70" height="14" rx="3" fill="#f39c12"/>
+  <text x="316" y="214" text-anchor="middle" font-family="'Poppins',sans-serif" font-size="8" font-weight="700" fill="#fff">PHARMACY</text>
+  <!-- door -->
+  <rect x="302" y="280" width="28" height="38" rx="3" fill="#8b6a3e"/>
+</g>
+
+<!-- ═══ BUILDING C - left small ═══ -->
+<g filter="url(#sh3b)">
+  <polygon points="18,210 18,305 42,315 42,220" fill="#d4c5d0"/>
+  <polygon points="42,220 42,315 115,315 115,220" fill="url(#bldC_face)"/>
+  <polygon points="18,210 42,220 115,220 91,210" fill="#f8c8d8"/>
+  <!-- windows -->
+  <rect x="52" y="232" width="22" height="20" rx="3" fill="#87CEEB" opacity="0.7"/>
+  <rect x="84" y="232" width="22" height="20" rx="3" fill="#87CEEB" opacity="0.7"/>
+  <rect x="52" y="262" width="22" height="20" rx="3" fill="#FFD700" opacity="0.4" style="animation:winGlow 3.5s ease-in-out .7s infinite"/>
+  <rect x="84" y="262" width="22" height="20" rx="3" fill="#87CEEB" opacity="0.7"/>
+  <!-- sign -->
+  <rect x="49" y="222" width="58" height="13" rx="3" fill="#e91e63"/>
+  <text x="78" y="232" text-anchor="middle" font-family="'Poppins',sans-serif" font-size="7.5" font-weight="700" fill="#fff">LAB &amp; SCAN</text>
+  <rect x="64" y="283" width="24" height="32" rx="3" fill="#7b5e7b"/>
+</g>
+
+<!-- ═══ ANIMALS & VETS on the ground / path ═══ -->
+
+<!-- VET 1 walking with dog (left area) -->
+<g style="animation:walk1 4s ease-in-out infinite;transform-origin:140px 340px">
+  <!-- dog on leash -->
+  <ellipse cx="118" cy="348" rx="16" ry="9" fill="#DAA520"/>
+  <ellipse cx="108" cy="343" rx="10" ry="9" fill="#DAA520"/>
+  <!-- dog tail -->
+  <path d="M134 343 Q142 334 138 330" stroke="#c8961a" stroke-width="4" stroke-linecap="round" fill="none" style="animation:tailWag2 0.5s ease-in-out infinite alternate"/>
+  <!-- leash -->
+  <path d="M126 338 Q135 332 142 330" stroke="#5d4037" stroke-width="1.5" fill="none"/>
+  <!-- vet 1 body -->
+  <rect x="134" y="316" width="22" height="35" rx="8" fill="#fff"/>
+  <rect x="138" y="322" width="14" height="26" rx="5" fill="#2B65D9"/>
+  <rect x="130" y="340" width="10" height="22" rx="5" fill="#37474f" style="animation:legWalk1 0.8s ease-in-out infinite alternate"/>
+  <rect x="148" y="340" width="10" height="22" rx="5" fill="#37474f" style="animation:legWalk1 0.8s ease-in-out infinite"/>
+  <ellipse cx="130" cy="362" rx="7" ry="4" fill="#263238"/>
+  <ellipse cx="158" cy="362" rx="7" ry="4" fill="#263238"/>
+  <!-- vet 1 head -->
+  <ellipse cx="145" cy="308" rx="12" ry="11" fill="#ffccbc"/>
+  <ellipse cx="145" cy="300" rx="12" ry="7" fill="#5d4037"/>
+  <!-- vet 1 arm holding leash -->
+  <rect x="124" y="322" width="14" height="8" rx="4" fill="#fff" transform="rotate(-15,131,326)"/>
+</g>
+
+<!-- VET 2 + cat carrier (right path) -->
+<g style="animation:walk2 5s ease-in-out 0.5s infinite;transform-origin:270px 345px">
+  <!-- carrier box -->
+  <rect x="256" y="340" width="32" height="24" rx="5" fill="#fff8e1" stroke="#f39c12" stroke-width="1.5"/>
+  <!-- carrier grill -->
+  <line x1="264" y1="340" x2="264" y2="364" stroke="#f39c12" stroke-width="1"/>
+  <line x1="272" y1="340" x2="272" y2="364" stroke="#f39c12" stroke-width="1"/>
+  <line x1="280" y1="340" x2="280" y2="364" stroke="#f39c12" stroke-width="1"/>
+  <!-- cat in carrier -->
+  <circle cx="272" cy="352" r="7" fill="#9e9e9e"/>
+  <polygon points="268,346 265,339 272,345" fill="#9e9e9e"/>
+  <polygon points="276,346 279,339 272,345" fill="#9e9e9e"/>
+  <!-- vet 2 body -->
+  <rect x="242" y="316" width="20" height="35" rx="8" fill="#fff"/>
+  <rect x="246" y="322" width="12" height="26" rx="5" fill="#F26A44"/>
+  <!-- arm holding carrier -->
+  <rect x="252" y="332" width="12" height="8" rx="4" fill="#fff"/>
+  <!-- head -->
+  <ellipse cx="252" cy="308" rx="11" ry="11" fill="#ffccbc"/>
+  <ellipse cx="252" cy="300" rx="11" ry="6" fill="#3d2b1a"/>
+  <!-- legs -->
+  <rect x="242" y="345" width="9" height="22" rx="4" fill="#37474f" style="animation:legWalk1 0.9s ease-in-out infinite alternate"/>
+  <rect x="257" y="345" width="9" height="22" rx="4" fill="#37474f" style="animation:legWalk1 0.9s ease-in-out infinite"/>
+  <ellipse cx="246" cy="367" rx="7" ry="4" fill="#263238"/>
+  <ellipse cx="261" cy="367" rx="7" ry="4" fill="#263238"/>
+</g>
+
+<!-- Dog waiting near entrance -->
+<g style="animation:dogSit 2s ease-in-out infinite;transform-origin:205px 335px">
+  <ellipse cx="205" cy="340" rx="14" ry="10" fill="#8B4513"/>
+  <ellipse cx="193" cy="330" rx="11" ry="10" fill="#8B4513"/>
+  <ellipse cx="183" cy="335" rx="7" ry="6" fill="#7a3b10"/>
+  <circle cx="183" cy="331" r="3" fill="#3e2723"/>
+  <ellipse cx="186" cy="336" rx="4" ry="2.5" fill="#c2854a"/>
+  <!-- tail wagging -->
+  <path d="M218 335 Q228 325 224 318" stroke="#8B4513" stroke-width="5" stroke-linecap="round" fill="none" style="animation:tailWag2 0.7s ease-in-out infinite alternate"/>
+</g>
+
+<!-- Trees / greenery -->
+<g>
+  <ellipse cx="52" cy="255" rx="22" ry="28" fill="#3a8a3a"/>
+  <ellipse cx="40" cy="262" rx="15" ry="20" fill="#2d7a2d"/>
+  <ellipse cx="62" cy="258" rx="15" ry="22" fill="#4a9a4a"/>
+  <rect x="47" y="280" width="8" height="18" rx="3" fill="#8B4513"/>
+</g>
+<g>
+  <ellipse cx="355" cy="252" rx="20" ry="26" fill="#3a8a3a"/>
+  <ellipse cx="345" cy="259" rx="13" ry="18" fill="#2d7a2d"/>
+  <rect x="349" y="275" width="7" height="16" rx="3" fill="#8B4513"/>
+</g>
+<!-- small bushes -->
+<ellipse cx="128" cy="315" rx="12" ry="8" fill="#3a9a3a"/>
+<ellipse cx="262" cy="318" rx="10" ry="7" fill="#3a9a3a"/>
+
+<!-- signboard / post -->
+<rect x="192" y="282" width="18" height="3" rx="1.5" fill="#8B4513"/>
+<rect x="198" y="260" width="40" height="24" rx="5" fill="#e74c3c"/>
+<text x="218" y="274" text-anchor="middle" font-family="'Poppins',sans-serif" font-size="9" font-weight="700" fill="#fff">OPEN 24/7</text>
+<rect x="215" y="258" width="6" height="3" rx="1" fill="#e74c3c"/>
+
+<!-- label -->
+<rect x="12" y="400" width="162" height="32" rx="10" fill="#111827" opacity="0.88"/>
+<text x="93" y="421" text-anchor="middle" font-family="'Poppins',sans-serif" font-size="12" font-weight="700" fill="#fff">Associate Clinic</text>
+
+<style>
+@keyframes cloud1{0%{transform:translateX(0)}100%{transform:translateX(460px)}}
+@keyframes cloud2{0%{transform:translateX(0)}100%{transform:translateX(-440px)}}
+@keyframes sunRay{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes winGlow{0%,100%{opacity:0.5}50%{opacity:1}}
+@keyframes walk1{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes walk2{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+@keyframes legWalk1{0%{transform:rotate(-10deg)}100%{transform:rotate(10deg)}}
+@keyframes tailWag2{0%{transform:rotate(-25deg)}100%{transform:rotate(25deg)}}
+@keyframes dogSit{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.04) scaleY(0.97)}}
+@keyframes bldBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+</style>
+</svg>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ═══ WHO PANEL ═══ -->
+<section id="who-panel">
+  <div class="who-inner">
+    <div class="who-hdr">
+      <h2>What Do You Get?</h2>
+      <p>Choose your role below to see everything built for you</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card wc-parent active" onclick="selectPersona('parent')">
+        <span class="wc-emoji">🐾</span>
+        <div class="wc-title">Pet Parent</div>
+        <p class="wc-desc">Your pet's health, simplified. From booking to records, everything in your pocket.</p>
+        <ul class="wc-gets">
+          <li><div class="wc-check">✓</div><span>Instant vet booking — in-clinic, home, or video</span></li>
+          <li><div class="wc-check">✓</div><span>On-demand home visit for pets that can't travel</span></li>
+          <li><div class="wc-check">✓</div><span>24/7 telemedicine consultations from anywhere</span></li>
+          <li><div class="wc-check">✓</div><span>Complete digital health records, prescriptions & vaccines</span></li>
+          <li><div class="wc-check">✓</div><span>ConnectInnoVet app — your one-stop pet care companion</span></li>
+        </ul>
+        <button class="wc-cta">Download ConnectInnoVet →</button>
+      </div>
+      <div class="who-card wc-vet" onclick="selectPersona('vet')">
+        <span class="wc-emoji">🩺</span>
+        <div class="wc-title">Freelance Vet</div>
+        <p class="wc-desc">Run your own practice. Manage clients, earn more, deliver care from anywhere.</p>
+        <ul class="wc-gets">
+          <li><div class="wc-check">✓</div><span>Doctor's Calendar — intelligent appointment management</span></li>
+          <li><div class="wc-check">✓</div><span>Digital EMR — create, store & share clinical records</span></li>
+          <li><div class="wc-check">✓</div><span>Automated billing & instant payment collection</span></li>
+          <li><div class="wc-check">✓</div><span>Telemedicine + home visit options to expand reach</span></li>
+          <li><div class="wc-check">✓</div><span>InnoVet app + full web dashboard for your practice</span></li>
+        </ul>
+        <button class="wc-cta">Get Free Trial →</button>
+      </div>
+      <div class="who-card wc-clinic" onclick="selectPersona('clinic')">
+        <span class="wc-emoji">🏥</span>
+        <div class="wc-title">Associate Clinic</div>
+        <p class="wc-desc">Scale clinic operations, onboard more vets, and deliver better care from one dashboard.</p>
+        <ul class="wc-gets">
+          <li><div class="wc-check">✓</div><span>Full administrative management for multi-doctor clinics</span></li>
+          <li><div class="wc-check">✓</div><span>Centralised EMR, scheduling & billing for all staff</span></li>
+          <li><div class="wc-check">✓</div><span>Telemedicine and home visit services at scale</span></li>
+          <li><div class="wc-check">✓</div><span>Real-time analytics and revenue reporting dashboards</span></li>
+          <li><div class="wc-check">✓</div><span>PetConnect integration — join the Fur & Feather network</span></li>
+        </ul>
+        <button class="wc-cta">Become Associate →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS — Step Tabs ═══ -->
+<section id="flow">
+  <div class="flow-inner">
+    <div class="sec-lbl">Process</div>
+    <h2 class="sec-h">Your Journey, <span class="blue">Step by Step</span></h2>
+    <p class="sec-p" id="flow-sub">Follow your personalised steps — from getting started to ongoing care.</p>
+
+    <!-- Step tab buttons -->
+    <div class="step-tabs" id="step-tabs"></div>
+    <div class="step-progress"><div class="step-progress-fill" id="step-prog" style="width:20%"></div></div>
+
+    <!-- Step detail panel -->
+    <div class="step-detail" id="step-detail">
+      <div class="sd-left">
+        <div class="sd-step-num" id="sd-num">STEP 1 OF 4</div>
+        <span class="sd-icon-big" id="sd-icon">📲</span>
+        <div class="sd-title" id="sd-title">Download ConnectInnoVet</div>
+        <p class="sd-text" id="sd-text">Get the app and create your pet's profile in under 2 minutes. Add your pet's name, breed, age, and existing health history.</p>
+        <span class="sd-tip" id="sd-tip">💡 Available on iOS and Android — free</span>
+      </div>
+      <div class="sd-right">
+        <div class="sd-visual" id="sd-visual"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section id="features">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="sec-lbl">Platform</div>
+    <h2 class="sec-h">Everything You <span class="blue">Need</span></h2>
+    <div class="feature-filter-bar">
+      <span style="font-size:13px;color:var(--muted)">Showing for:</span>
+      <button class="ffb active" onclick="featureFilter('parent',this)">🐾 Pet Parent</button>
+      <button class="ffb" onclick="featureFilter('vet',this)">🩺 Freelance Vet</button>
+      <button class="ffb" onclick="featureFilter('clinic',this)">🏥 Clinic</button>
+      <button class="ffb" onclick="featureFilter('all',this)">All Features</button>
+    </div>
+    <div class="bento">
+      <div class="bc bc-1" data-f="vet,clinic"><span class="bc-icon">🗂</span><div class="bc-title">Administrative Management</div><p class="bc-text">Streamline clinic operations, staff, and workflows from one place.</p></div>
+      <div class="bc bc-2" data-f="parent,vet,clinic"><div class="bc-badge">PetConnect</div><span class="bc-icon">🔗</span><div class="bc-title">PetConnect Integration</div><p class="bc-text">Unified pet profiles, health history, and vet records across the whole ecosystem.</p></div>
+      <div class="bc bc-3" data-f="vet,clinic,parent"><span class="bc-icon">📅</span><div class="bc-title">Smart Scheduling</div><p class="bc-text">Auto-booking, calendar sync, and intelligent slot management.</p></div>
+      <div class="bc bc-4" data-f="vet,clinic,parent"><span class="bc-icon">📋</span><div class="bc-title">Electronic Medical Records (EMR)</div><p class="bc-text">Full digital health records — upload, view, and share clinical history securely with one click.</p></div>
+      <div class="bc bc-5" data-f="vet,clinic"><div class="bc-badge">Billing</div><span class="bc-icon">💰</span><div class="bc-title">Integrated Billing & Payments</div><p class="bc-text">Invoice generation, payment tracking, and transparent pricing. Get paid instantly.</p></div>
+      <div class="bc bc-6" data-f="parent,vet,clinic"><span class="bc-icon">📹</span><div class="bc-title">Telemedicine</div><p class="bc-text">Video consultations from anywhere. Consult your vet from home, anytime.</p></div>
+      <div class="bc bc-7" data-f="parent,vet"><span class="bc-icon">🏠</span><div class="bc-title">Home Visit Services</div><p class="bc-text">Doorstep vet visits for pets that can't travel. Real-time tracking included.</p></div>
+      <div class="bc bc-8" data-f="parent,vet,clinic"><div class="bc-badge" style="background:rgba(255,255,255,.15)">Mobile Apps</div><span class="bc-icon">📱</span><div class="bc-title">App Integration</div><p class="bc-text">InnoVet for vets & clinics. ConnectInnoVet for pet parents. iOS & Android.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APPS ═══ -->
+<section id="apps">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="sec-lbl">Applications</div>
+      <h2 class="sec-h">Two <span class="blue">Powerful Apps</span></h2>
+      <p style="font-size:15px;color:var(--muted);max-width:480px;margin:0 auto">Purpose-built for every stakeholder in the veterinary ecosystem.</p>
+    </div>
+    <div class="apps-grid">
+      <div class="app-card innovet"><div class="app-glow"></div><div class="app-logo">🩺</div>
+        <div class="app-name">InnoVet</div><div class="app-for">For Vets & Associate Clinics</div>
+        <p class="app-desc">A full web application and mobile app for veterinary practitioners and clinics. Manage appointments, EMR, billing, telemedicine, and your entire practice from one dashboard.</p>
+        <a class="app-btn" href="#">Get Free Trial →</a></div>
+      <div class="app-card connvet"><div class="app-glow"></div><div class="app-logo">🐾</div>
+        <div class="app-name">ConnectInnoVet</div><div class="app-for">For Pet Parents</div>
+        <p class="app-desc">The pet parent companion app. Book vets, request home visits, access telemedicine, view your pet's complete health records, and more — all from your phone.</p>
+        <a class="app-btn" href="#">Download App →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT — modern ecosystem visual ═══ -->
+<section id="about">
+  <div class="about-text">
+    <div class="about-lbl">What is Happy Fur & Feather?</div>
+    <h2 class="about-h">One Ecosystem.<br>Every Stakeholder.<br>Seamless Care.</h2>
+    <p class="about-p">Happy Fur & Feather is the new standard of an integrated pet care platform — a unified experience for pet owners, veterinary practitioners, and clinics, blended into one powerful system.</p>
+    <div class="about-stats">
+      <div class="astat"><div class="astat-n">3x</div><div class="astat-l">Faster Appointment Booking</div></div>
+      <div class="astat"><div class="astat-n">100%</div><div class="astat-l">Cloud-Based & Secure</div></div>
+      <div class="astat"><div class="astat-n">24/7</div><div class="astat-l">Telemedicine Access</div></div>
+      <div class="astat"><div class="astat-n">40%</div><div class="astat-l">Average Revenue Growth</div></div>
+    </div>
+  </div>
+
+  <!-- MODERN ECOSYSTEM — layered cards instead of confusing SVG map -->
+  <div class="eco-wrap">
+    <div class="eco-stack">
+      <div class="eco-card">
+        <div class="eco-card-icon">🐾</div>
+        <div>
+          <div class="eco-card-title">Pet Parent</div>
+          <div class="eco-card-sub">Books appointment via ConnectInnoVet app</div>
+        </div>
+        <div style="margin-left:auto;font-size:22px">→</div>
+      </div>
+      <div class="eco-connector">
+        <div class="eco-connector-line"></div>
+        <div class="eco-connector-arrow">↓</div>
+        <div class="eco-connector-line"></div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-card-icon">🩺</div>
+        <div>
+          <div class="eco-card-title">Freelance Vet / Clinic</div>
+          <div class="eco-card-sub">Receives booking, performs consultation, updates EMR</div>
+        </div>
+        <div style="margin-left:auto;font-size:22px">→</div>
+      </div>
+      <div class="eco-connector">
+        <div class="eco-connector-line"></div>
+        <div class="eco-connector-arrow">↓</div>
+        <div class="eco-connector-line"></div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-card-icon">📋</div>
+        <div>
+          <div class="eco-card-title">Clinical Records Updated</div>
+          <div class="eco-card-sub">Prescription, diagnosis & follow-up synced to pet parent app</div>
+        </div>
+        <div style="margin-left:auto;font-size:22px">✓</div>
+      </div>
+      <div class="eco-badge-row">
+        <div class="eco-badge">Telemedicine</div>
+        <div class="eco-badge">Home Visit</div>
+        <div class="eco-badge">In-Clinic</div>
+        <div class="eco-badge">EMR Synced</div>
+        <div class="eco-badge">Billing Auto</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGES ═══ -->
+<section id="adv">
+  <div style="max-width:1100px;margin:0 auto;text-align:center">
+    <div class="sec-lbl">Why Us</div>
+    <h2 class="sec-h" style="margin-bottom:12px">The <span class="blue">Advantages</span></h2>
+    <p style="font-size:15px;color:var(--muted);margin:0 auto 48px;max-width:480px">Built from the ground up for India's veterinary ecosystem.</p>
+    <div class="adv-grid">
+      <div class="adv-card reveal"><div class="adv-badge">Cloud Based</div><div class="adv-icon">☁️</div><div class="adv-t">Always On, Anywhere</div><p class="adv-p">Access data, appointments and records from any device. No hardware, no setup.</p></div>
+      <div class="adv-card reveal" style="transition-delay:.1s"><div class="adv-badge">Easy to Adopt</div><div class="adv-icon">🤝</div><div class="adv-t">Designed for Everyone</div><p class="adv-p">Intuitive interfaces for vets, pet parents, and clinic staff. Zero technical knowledge needed.</p></div>
+      <div class="adv-card reveal" style="transition-delay:.2s"><div class="adv-badge">Affordable</div><div class="adv-icon" style="background:var(--surf-blue)">💚</div><div class="adv-t">Transparent Pricing</div><p class="adv-p">Fair pricing for every type of user — from solo freelance vets to large multi-doctor clinics.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testi">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="sec-lbl">Stories</div>
+      <h2 class="sec-h">Trusted by <span class="blue">Real People</span></h2>
+    </div>
+    <div class="testi-grid" id="testi-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <h2>Ready to Join the<br>Future of Vet Care?</h2>
+  <p>Whether you're a vet, a pet parent, or run a clinic — your journey starts here.</p>
+  <div class="cta-btns">
+    <button class="cb-w" onclick="selectPersona('vet');window.scrollTo({top:0,behavior:'smooth'})">I'm a Freelance Vet</button>
+    <button class="cb-w" style="color:var(--coral)" onclick="selectPersona('parent');window.scrollTo({top:0,behavior:'smooth'})">I'm a Pet Parent</button>
+    <button class="cb-o" onclick="selectPersona('clinic');window.scrollTo({top:0,behavior:'smooth'})">I'm a Clinic</button>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="fg">
+    <div>
+      <div class="fl-logo">Fur <em>&</em> Feather</div>
+      <p class="fl-desc">A modern digital veterinary platform connecting pet parents, veterinarians, and clinics for seamless care.</p>
+      <div class="fl-social">
+        <a class="fs-btn" href="#">f</a><a class="fs-btn" href="#">in</a><a class="fs-btn" href="#">@</a>
+      </div>
+    </div>
+    <div>
+      <div class="fc-title">Quick Links</div>
+      <ul class="fl-links"><li><a href="#">Home</a></li><li><a href="#">Freelance Vets</a></li><li><a href="#">Associate Clinic</a></li><li><a href="#">Pet Parents</a></li><li><a href="#">Contact</a></li></ul>
+    </div>
+    <div>
+      <div class="fc-title">Services</div>
+      <ul class="fl-links"><li><a href="#">Telemedicine</a></li><li><a href="#">Home Visit</a></li><li><a href="#">Clinic Management</a></li><li><a href="#">Pet Care App</a></li></ul>
+    </div>
+    <div>
+      <div class="fc-title">Contact</div>
+      <p style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.9">support@furfeather.com<br>+91 98765 43210</p>
+    </div>
+  </div>
+  <div class="fb">
+    <span>© 2026 Fur & Feather. All rights reserved.</span>
+    <div style="display:flex;gap:20px"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──
+const P = {
+  parent:{
+    label:'Pet Parent',
+    flowSub:'Your journey from finding a vet to keeping your pet healthy, step by step.',
+    steps:[
+      {num:'STEP 1 OF 4',icon:'📲',title:'Download ConnectInnoVet',
+       text:'Get the app and create your pet\'s profile in under 2 minutes. Add name, breed, age, and existing health history.',
+       tip:'💡 Free on iOS and Android',
+       visual:'book'},
+      {num:'STEP 2 OF 4',icon:'📅',title:'Book Your Appointment',
+       text:'Choose in-clinic, home visit, or telemedicine. Pick a time slot, confirm in one tap, and get instant confirmation.',
+       tip:'🏠 Home visit? We bring the vet to you',
+       visual:'appt'},
+      {num:'STEP 3 OF 4',icon:'🩺',title:'Get Expert Veterinary Care',
+       text:'Your vet arrives or connects via video. Consultation notes, prescriptions, and follow-up reminders are created automatically.',
+       tip:'📹 Telemedicine = care from anywhere',
+       visual:'consult'},
+      {num:'STEP 4 OF 4',icon:'❤️',title:'Ongoing Health & Reminders',
+       text:'Vaccine reminders, follow-up alerts, and health tips keep your pet\'s wellness on track — always in your app.',
+       tip:'✅ Set vaccine & checkup reminders',
+       visual:'records'},
+    ],
+    features:'parent',
+    testimonials:[
+      {q:'My dog had a fever at midnight and I got a vet consultation in 10 minutes. Truly a lifesaver!',name:'Priya S.',role:'Pet Parent, Mumbai',tag:'parent',av:'PS',avc:'blue'},
+      {q:'The home visit feature is incredible. My anxious cat gets care without the stress of a clinic.',name:'Rahul M.',role:'Pet Parent, Bangalore',tag:'parent',av:'RM',avc:'coral'},
+      {q:'All my pet\'s records in one app. ConnectInnoVet is beautiful and so intuitive to use.',name:'Ananya K.',role:'Pet Parent, Delhi',tag:'parent',av:'AK',avc:'dark'},
+    ]
+  },
+  vet:{
+    label:'Freelance Vet',
+    flowSub:'From registration to getting paid — how InnoVet powers your solo practice.',
+    steps:[
+      {num:'STEP 1 OF 4',icon:'📝',title:'Create Your InnoVet Profile',
+       text:'Register as a Solo Practitioner. Add specialties, location, consultation types, and rates. Go live in under 10 minutes.',
+       tip:'🩺 Verified badge builds instant trust',
+       visual:'profile'},
+      {num:'STEP 2 OF 4',icon:'📅',title:"Doctor's Calendar — Smart Scheduling",
+       text:'Appointment requests arrive automatically. Approve, reschedule, or block time with one tap. Zero admin overhead.',
+       tip:'📲 Full calendar sync with InnoVet app',
+       visual:'appt'},
+      {num:'STEP 3 OF 4',icon:'🩺',title:'Perform Consultations',
+       text:'In-clinic, home visit, or telemedicine — all tracked automatically. Digital notes and prescriptions created as you consult.',
+       tip:'📋 EMR auto-saves every consultation',
+       visual:'consult'},
+      {num:'STEP 4 OF 4',icon:'💰',title:'Get Paid Instantly',
+       text:'Invoices generated automatically after every consultation. Collect via UPI, card, or net banking. Full earnings dashboard included.',
+       tip:'💵 Track earnings weekly, monthly, yearly',
+       visual:'billing'},
+    ],
+    features:'vet',
+    testimonials:[
+      {q:'InnoVet doubled my client base in 3 months. The scheduling system saved me hours every single week.',name:'Dr. Vikram R.',role:'Freelance Vet, Chennai',tag:'vet',av:'VR',avc:'blue'},
+      {q:'Telemedicine lets me consult remotely — a game changer during monsoon and holiday seasons.',name:'Dr. Meera T.',role:'Solo Practitioner, Hyderabad',tag:'vet',av:'MT',avc:'coral'},
+      {q:'Digital EMR means I never lose records. I get paid on time, automatically, every single time.',name:'Dr. Suresh P.',role:'Freelance Vet, Pune',tag:'vet',av:'SP',avc:'dark'},
+    ]
+  },
+  clinic:{
+    label:'Associate Clinic',
+    flowSub:'How Fur & Feather transforms your clinic into a fully digital veterinary hub.',
+    steps:[
+      {num:'STEP 1 OF 4',icon:'🏥',title:'Register as an Associate Clinic',
+       text:'Add your clinic details, team members, branches, and service types. Full setup in under 30 minutes.',
+       tip:'🔗 Join the Fur & Feather network instantly',
+       visual:'profile'},
+      {num:'STEP 2 OF 4',icon:'👨‍⚕️',title:'Onboard Your Veterinary Team',
+       text:'Add all your vets with their specialties and schedules. Each vet gets their own InnoVet profile linked to your clinic.',
+       tip:'📅 All schedules managed in one dashboard',
+       visual:'appt'},
+      {num:'STEP 3 OF 4',icon:'📅',title:'Centralised Appointment Management',
+       text:'All bookings — walk-in, online, telemedicine — flow into one queue. Staff can assign and track in real time. Zero double bookings.',
+       tip:'📊 See your clinic\'s capacity live',
+       visual:'consult'},
+      {num:'STEP 4 OF 4',icon:'📊',title:'Analytics, Revenue & Growth',
+       text:'Live dashboards show appointment volume, revenue, top-performing vets, and patient trends. Make data-driven decisions.',
+       tip:'📈 Clinics see 40% revenue growth on average',
+       visual:'billing'},
+    ],
+    features:'clinic',
+    testimonials:[
+      {q:'We reduced admin workload by 60%. Our vets now focus on patients, not paperwork.',name:'Dr. Kavitha N.',role:'Clinic Owner, Hyderabad',tag:'clinic',av:'KN',avc:'blue'},
+      {q:'The multi-vet scheduling handles our 8-doctor clinic flawlessly. Zero double bookings since day one.',name:'Arun S.',role:'Operations Manager, Bangalore',tag:'clinic',av:'AS',avc:'coral'},
+      {q:'Revenue analytics gave us clarity we never had. We grew 40% after joining the network.',name:'Dr. Rajan P.',role:'Clinic Director, Delhi',tag:'clinic',av:'RP',avc:'dark'},
+    ]
+  }
+};
+
+// Micro-visuals for each step type
+function buildVisual(type){
+  const vis = document.getElementById('sd-visual');
+  const styles = {
+    book:`<div class="sv-header"><div class="sv-header-dot"></div>Find a Vet</div>
+      <div class="sv-row"><div class="sv-av">🩺</div><div><div class="sv-name">Dr. Vikram Rao</div><div class="sv-sub">Small Animals · 4.9★</div></div><span class="sv-pill green">Available</span></div>
+      <div class="sv-row"><div class="sv-av">👩‍⚕️</div><div><div class="sv-name">Dr. Meera Singh</div><div class="sv-sub">Surgery · 4.8★</div></div><span class="sv-pill blue">10 min</span></div>
+      <div class="sv-row"><div class="sv-av">👨‍⚕️</div><div><div class="sv-name">Dr. Suresh Pillai</div><div class="sv-sub">Exotic Pets · 4.7★</div></div><span class="sv-pill coral">2 hrs</span></div>`,
+    profile:`<div class="sv-header"><div class="sv-header-dot"></div>Profile Setup</div>
+      <div class="sv-row"><div class="sv-av">✓</div><div><div class="sv-name">Name & Credentials</div><div class="sv-sub">Added</div></div><span class="sv-pill green">Done</span></div>
+      <div class="sv-row"><div class="sv-av">✓</div><div><div class="sv-name">Specialties & Rates</div><div class="sv-sub">Configured</div></div><span class="sv-pill green">Done</span></div>
+      <div class="sv-row"><div class="sv-av">⏳</div><div><div class="sv-name">Verification</div><div class="sv-sub">In progress</div></div><span class="sv-pill blue">Pending</span></div>`,
+    appt:`<div class="sv-header"><div class="sv-header-dot"></div>Today's Schedule</div>
+      <div class="sv-row"><div class="sv-av">🐶</div><div><div class="sv-name">Bruno · 10:00 AM</div><div class="sv-sub">In-clinic</div></div><span class="sv-pill green">Confirmed</span></div>
+      <div class="sv-row"><div class="sv-av">🐱</div><div><div class="sv-name">Whiskers · 11:30 AM</div><div class="sv-sub">Telemedicine</div></div><span class="sv-pill blue">Upcoming</span></div>
+      <div class="sv-row"><div class="sv-av">🐇</div><div><div class="sv-name">Thumper · 2:00 PM</div><div class="sv-sub">Home Visit</div></div><span class="sv-pill coral">Scheduled</span></div>`,
+    consult:`<div class="sv-header"><div class="sv-header-dot"></div>Consultation Notes</div>
+      <div class="sv-row"><div class="sv-av">📋</div><div><div class="sv-name">Diagnosis Added</div><div class="sv-sub">Auto-saved to EMR</div></div><span class="sv-pill green">Saved</span></div>
+      <div class="sv-row"><div class="sv-av">💊</div><div><div class="sv-name">Prescription Created</div><div class="sv-sub">Sent to pet parent</div></div><span class="sv-pill blue">Sent</span></div>
+      <div class="sv-row"><div class="sv-av">📅</div><div><div class="sv-name">Follow-up Reminder</div><div class="sv-sub">In 14 days</div></div><span class="sv-pill coral">Set</span></div>`,
+    records:`<div class="sv-header"><div class="sv-header-dot"></div>Buddy's Health Record</div>
+      <div class="sv-row"><div class="sv-av">💉</div><div><div class="sv-name">Vaccines Up to Date</div><div class="sv-sub">Next: Rabies in 8mo</div></div><span class="sv-pill green">OK</span></div>
+      <div class="sv-row"><div class="sv-av">💊</div><div><div class="sv-name">2 Active Prescriptions</div><div class="sv-sub">Deworming · Vitamins</div></div><span class="sv-pill blue">Active</span></div>
+      <div class="sv-row"><div class="sv-av">📅</div><div><div class="sv-name">Next Checkup</div><div class="sv-sub">Remind me 3 days before</div></div><span class="sv-pill coral">Reminder set</span></div>`,
+    billing:`<div class="sv-header"><div class="sv-header-dot"></div>Earnings Dashboard</div>
+      <div class="sv-row"><div class="sv-av">💰</div><div><div class="sv-name">Today's Earnings</div><div class="sv-sub">₹6,400</div></div><span class="sv-pill green">↑18%</span></div>
+      <div class="sv-row"><div class="sv-av">📄</div><div><div class="sv-name">3 Invoices Generated</div><div class="sv-sub">Auto-billed</div></div><span class="sv-pill blue">Sent</span></div>
+      <div class="sv-row"><div class="sv-av">🏦</div><div><div class="sv-name">UPI Settlement</div><div class="sv-sub">Processed in 24hrs</div></div><span class="sv-pill coral">Pending</span></div>`,
+  };
+  vis.innerHTML = styles[type] || styles['book'];
+}
+
+// ── STEP TABS ──
+let curP='parent', curStep=0;
+
+function renderSteps(persona){
+  const steps = P[persona].steps;
+  const tabsEl = document.getElementById('step-tabs');
+  tabsEl.innerHTML='';
+  steps.forEach((s,i)=>{
+    const btn=document.createElement('button');
+    btn.className='step-tab'+(i===0?' active':'');
+    btn.innerHTML=`<span class="stn">${i+1}</span>${s.icon}`;
+    btn.title=s.title;
+    btn.onclick=()=>activateStep(i);
+    tabsEl.appendChild(btn);
+  });
+  document.getElementById('flow-sub').textContent=P[persona].flowSub;
+  activateStep(0);
+}
+
+function activateStep(idx){
+  curStep=idx;
+  const steps=P[curP].steps;
+  const s=steps[idx];
+  // Update tabs
+  document.querySelectorAll('.step-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  // Progress bar
+  document.getElementById('step-prog').style.width=((idx+1)/steps.length*100)+'%';
+  // Detail panel — animate out/in
+  const det=document.getElementById('step-detail');
+  det.style.opacity='0';det.style.transform='translateY(10px)';
+  setTimeout(()=>{
+    document.getElementById('sd-num').textContent=s.num;
+    document.getElementById('sd-icon').textContent=s.icon;
+    document.getElementById('sd-icon').style.animation='none';
+    document.getElementById('sd-icon').offsetHeight;
+    document.getElementById('sd-icon').style.animation='icon-pop .4s cubic-bezier(.34,1.56,.64,1)';
+    document.getElementById('sd-title').textContent=s.title;
+    document.getElementById('sd-text').textContent=s.text;
+    document.getElementById('sd-tip').textContent=s.tip;
+    buildVisual(s.visual);
+    det.style.opacity='1';det.style.transform='translateY(0)';
+    det.style.transition='opacity .35s,transform .35s';
+  },120);
+}
+
+// ── PERSONA SELECT ──
+function selectPersona(p){
+  if(p===curP) return;
+  document.getElementById('flash').classList.add('show');
+  setTimeout(()=>document.getElementById('flash').classList.remove('show'),180);
+  curP=p;
+  // Hero tabs
+  document.querySelectorAll('.iam-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`[data-p="${p}"]`).classList.add('active');
+  // Scenes
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scene-'+p).classList.add('active');
+  // Who cards
+  document.querySelectorAll('.who-card').forEach(c=>c.classList.remove('active'));
+  const wm={parent:'wc-parent',vet:'wc-vet',clinic:'wc-clinic'};
+  document.querySelector('.'+wm[p]).classList.add('active');
+  // Steps
+  renderSteps(p);
+  // Features
+  const fm={parent:0,vet:1,clinic:2};
+  document.querySelectorAll('.ffb').forEach((b,i)=>b.classList.toggle('active',i===fm[p]));
+  featureFilterByKey(P[p].features);
+  // Testimonials
+  renderTestimonials(P[p].testimonials);
+}
+
+function featureFilter(key,btn){
+  document.querySelectorAll('.ffb').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  featureFilterByKey(key);
+}
+function featureFilterByKey(key){
+  document.querySelectorAll('.bc').forEach(c=>{
+    const f=(c.dataset.f||'').split(',');
+    c.classList.toggle('dimmed',key!=='all'&&!f.includes(key));
+  });
+}
+
+function renderTestimonials(list){
+  const g=document.getElementById('testi-grid');
+  g.innerHTML='';
+  list.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='tc';
+    d.innerHTML=`<div class="tc-tag ${t.tag}">${P[curP].label}</div>
+      <p class="tc-q">${t.q}</p>
+      <div class="tc-auth"><div class="tc-av ${t.avc}">${t.av}</div>
+      <div><div class="tc-name">${t.name}</div><div class="tc-role">${t.role}</div></div></div>`;
+    g.appendChild(d);
+  });
+}
+
+// Init
+renderSteps('parent');
+renderTestimonials(P.parent.testimonials);
+featureFilterByKey('parent');
+buildVisual('book');
+
+// Who-card clicks sync
+document.querySelectorAll('.who-card').forEach(c=>{
+  c.addEventListener('click',()=>{
+    const p=c.classList.contains('wc-parent')?'parent':c.classList.contains('wc-vet')?'vet':'clinic';
+    selectPersona(p);
+  });
+});
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainnav').classList.toggle('scrolled',scrollY>24);
+});
+
+// Reveal
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+</script>
+</body>
+</html>
